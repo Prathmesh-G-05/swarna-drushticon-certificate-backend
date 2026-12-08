@@ -5,6 +5,7 @@ import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 import { apiRateLimiter } from "./middlewares/rate-limit.middleware.js";
 import adminRoutes from "./modules/admins/admin.routes.js";
+import participantRoutes from "./modules/participants/participant.routes.js";
 const app = express();
 
 // Request tracking
@@ -30,7 +31,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.use("/api/v1/admin", adminRoutes);
-
+app.use("/api/v1/participants", participantRoutes);
 // Unknown routes
 app.use(notFoundMiddleware);
 
