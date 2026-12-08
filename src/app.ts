@@ -4,6 +4,7 @@ import { requestIdMiddleware } from "./middlewares/request-id.middleware.js";
 import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
 import { apiRateLimiter } from "./middlewares/rate-limit.middleware.js";
+import adminRoutes from "./modules/admins/admin.routes.js";
 const app = express();
 
 // Request tracking
@@ -27,6 +28,8 @@ app.get("/health", (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+app.use("/api/v1/admin", adminRoutes);
 
 // Unknown routes
 app.use(notFoundMiddleware);
