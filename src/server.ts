@@ -6,6 +6,8 @@ const startServer = async (): Promise<void> => {
   try {
     // Connect to database before starting server
     await prisma.$connect();
+    await prisma.$queryRaw`SELECT 1`;
+    console.log("Database query test successful");
 
     console.log("Database connected successfully");
 
