@@ -7,6 +7,7 @@ import { apiRateLimiter } from "./middlewares/rate-limit.middleware.js";
 import adminRoutes from "./modules/admins/admin.routes.js";
 import participantRoutes from "./modules/participants/participant.routes.js";
 import participantImportRoutes from "./modules/participant-imports/participant-import.routes.js";
+import publicCertificateRoutes from "./modules/public-certificates/public-certificate.routes.js";
 const app = express();
 
 // Request tracking
@@ -34,6 +35,7 @@ app.get("/health", (_req, res) => {
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/participants", participantRoutes);
 app.use("/api/v1/participant-imports", participantImportRoutes);
+app.use("/api/v1/public-certificates", publicCertificateRoutes);
 // Unknown routes
 app.use(notFoundMiddleware);
 
