@@ -8,19 +8,22 @@ export const validate = (
   schema: ZodType,
   target: ValidationTarget = "body",
 ): RequestHandler => {
-  return (req, _res, next) => {
+  return (req, res, next) => {
     const result = schema.safeParse(req[target]);
 
     if (!result.success) {
-      return next(  
-        new AppError(
-          result.error.issues.map((issue) => issue.message).join(", "),
-          400,
-        ),
-      );
+      const message = result.error.issues
+        .map((issue) => issue.message)
+        .join(", ");
+
+      return next(new AppError(message, 400));
     }
 
-    req[target] = result.data;
+    if (!res.locals.validated) {
+      res.locals.validated = {};
+    }
+
+    res.locals.validated[target] = result.data;
 
     next();
   };
