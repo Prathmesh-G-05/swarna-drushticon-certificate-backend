@@ -5,6 +5,7 @@ import {
   findParticipantByMobile,
   findParticipants,
   softDeleteParticipant,
+  getParticipantStatistics,
   updateParticipant,
 } from "./participant.repository.js";
 import type {
@@ -120,7 +121,10 @@ export interface GetParticipantsInput {
 }
 
 export const getParticipantsService = async (input: GetParticipantsInput) => {
-  const result = await findParticipants(input);
+  const [result, statistics] = await Promise.all([
+    findParticipants(input),
+    getParticipantStatistics(),
+  ]);
 
   return {
     participants: result.participants.map(formatParticipant),
@@ -132,5 +136,6 @@ export const getParticipantsService = async (input: GetParticipantsInput) => {
       hasNextPage: result.page < result.totalPages,
       hasPreviousPage: result.page > 1,
     },
+    statistics,
   };
 };

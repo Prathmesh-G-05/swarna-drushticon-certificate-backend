@@ -112,3 +112,35 @@ export const findParticipants = async (
     totalPages: Math.ceil(total / limit),
   };
 };
+
+
+export const getParticipantStatistics = async () => {
+  const activeParticipants = {
+    isDeleted: false,
+  };
+
+  const [totalMembers, conferenceEligible, workshopEligible] =
+    await Promise.all([
+      prisma.participant.count({
+        where: activeParticipants,
+      }),
+      prisma.participant.count({
+        where: {
+          ...activeParticipants,
+          conferenceEligible: true,
+        },
+      }),
+      prisma.participant.count({
+        where: {
+          ...activeParticipants,
+          workshopEligible: true,
+        },
+      }),
+    ]);
+
+  return {
+    totalMembers,
+    conferenceEligible,
+    workshopEligible,
+  };
+};
