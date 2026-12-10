@@ -1,0 +1,23 @@
+import rateLimit from "express-rate-limit";
+
+export const certificateLookupRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many lookup requests. Please try again after 15 minutes.",
+  },
+});
+
+export const certificateDownloadRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many download requests. Please try again after 15 minutes.",
+  },
+});

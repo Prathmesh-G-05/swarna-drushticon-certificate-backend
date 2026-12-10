@@ -15,6 +15,11 @@ const envSchema = z.object({
       (value) => value.startsWith("mysql://"),
       "DATABASE_URL must use MySQL",
     ),
+  JWT_ACCESS_TOKEN_SECRET: z
+    .string()
+    .min(32, "JWT secret must be at least 32 characters"),
+
+  JWT_ACCESS_TOKEN_EXPIRES_IN: z.string().default("15m"),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
