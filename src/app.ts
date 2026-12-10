@@ -1,5 +1,6 @@
 import express from "express";
 import helmet from "helmet";
+import cors from "cors";
 import { requestIdMiddleware } from "./middlewares/request-id.middleware.js";
 import { notFoundMiddleware } from "./middlewares/not-found.middleware.js";
 import { errorMiddleware } from "./middlewares/error.middleware.js";
@@ -9,7 +10,13 @@ import participantRoutes from "./modules/participants/participant.routes.js";
 import participantImportRoutes from "./modules/participant-imports/participant-import.routes.js";
 import publicCertificateRoutes from "./modules/public-certificates/public-certificate.routes.js";
 const app = express();
-
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL ?? "http://localhost:3000",
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 // Request tracking
 app.use(requestIdMiddleware);
 
