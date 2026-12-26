@@ -13,8 +13,8 @@ const getCertificateTemplate = (
 ): string => {
   const fileName =
     certificateType === "CONFERENCE"
-      ? "conference-template.jpg"
-      : "workshop-template.jpg";
+      ? "delegate.jpg"
+      : "faculty.jpg";
 
   return path.resolve(
     process.cwd(),
